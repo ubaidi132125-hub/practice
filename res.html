@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTC Restaurant - Premium Dining Experience</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: 
+                radial-gradient(ellipse at top, rgba(15, 52, 96, 0.8) 0%, rgba(13, 39, 80, 0.9) 50%, rgba(10, 25, 47, 1) 100%),
+                linear-gradient(135deg, #0a192f 0%, #112240 50%, #1a365d 100%);
+            background-attachment: fixed;
+        }
+
+        /* Glass morphism base */
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        /* Elegant typography */
+        .classic-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .elegant-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(10, 25, 47, 0.1);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            box-shadow: 
+                0 4px 30px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #d4af37;
+            text-decoration: none;
+            text-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.6),
+                0 0 40px rgba(212, 175, 55, 0.3);
+            transform: perspective(800px) rotateX(8deg);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .logo:hover {
+            transform: perspective(800px) rotateX(0deg) scale(1.05);
+            text-shadow: 
+                0 0 30px rgba(212, 175, 55, 0.8),
+                0 0 60px rgba(212, 175, 55, 0.5);
+        }
+
+        .logo:hover::after {
+            opacity: 1;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-item a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 1.1rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-item a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(212, 175, 55, 0.2), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-item a:hover::before {
+            left: 100%;
+        }
+
+        .nav-item a:hover {
+            color: #d4af37;
+            transform: translateY(-3px);
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 
+                0 8px 25px rgba(212, 175, 55, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #f4d03f);
+            margin: 4px 0;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                linear-gradient(135deg, #0a192f 0%, #112240 50%, #1a365d 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="0.5" fill="%23d4af37" opacity="0.1"/><circle cx="80" cy="60" r="0.3" fill="%23d4af37" opacity="0.08"/><circle cx="50" cy="90" r="0.4" fill="%23d4af37" opacity="0.06"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            animation: subtleMove 20s linear infinite;
+        }
+
+        @keyframes subtleMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100px, -100px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            transform: perspective(1200px) rotateX(5deg);
+            animation: elegantFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes elegantFloat {
+            0%, 100% { 
+                transform: perspective(1200px) rotateX(5deg) translateY(0px); 
+            }
+            50% { 
+                transform: perspective(1200px) rotateX(5deg) translateY(-15px); 
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            text-shadow: 
+                0 0 40px rgba(212, 175, 55, 0.6),
+                0 4px 8px rgba(0, 0, 0, 0.3);
+            animation: luxuryGlow 3s ease-in-out infinite alternate;
+            letter-spacing: 3px;
+        }
+
+        @keyframes luxuryGlow {
+            from { 
+                text-shadow: 
+                    0 0 40px rgba(212, 175, 55, 0.6),
+                    0 4px 8px rgba(0, 0, 0, 0.3);
+            }
+            to { 
+                text-shadow: 
+                    0 0 60px rgba(212, 175, 55, 0.8),
+                    0 0 80px rgba(212, 175, 55, 0.4),
+                    0 4px 12px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: 
+                linear-gradient(135deg, 
+                    rgba(212, 175, 55, 0.9) 0%, 
+                    rgba(244, 208, 63, 0.8) 50%, 
+                    rgba(212, 175, 55, 0.9) 100%);
+            color: #0a192f;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 15px 35px rgba(212, 175, 55, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.3),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+            transform: perspective(600px) rotateX(8deg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button:hover {
+            transform: perspective(600px) rotateX(0deg) translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 25px 50px rgba(212, 175, 55, 0.4),
+                inset 0 3px 0 rgba(255, 255, 255, 0.4),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+            background: 
+                linear-gradient(135deg, 
+                    rgba(212, 175, 55, 1) 0%, 
+                    rgba(244, 208, 63, 0.9) 50%, 
+                    rgba(212, 175, 55, 1) 100%);
+        }
+
+        /* Floating Glass Elements */
+        .floating-glass {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            animation: floatGlass 12s ease-in-out infinite;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                inset 0 2px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .floating-glass:nth-child(1) {
+            width: 150px;
+            height: 150px;
+            top: 15%;
+            left: 8%;
+            animation-delay: -3s;
+        }
+
+        .floating-glass:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 12%;
+            animation-delay: -6s;
+        }
+
+        .floating-glass:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 25%;
+            left: 15%;
+            animation-delay: -9s;
+        }
+
+        @keyframes floatGlass {
+            0%, 100% { 
+                transform: translateY(0px) rotateX(0deg) rotateY(0deg); 
+                opacity: 0.4;
+            }
+            33% { 
+                transform: translateY(-40px) rotateX(15deg) rotateY(90deg); 
+                opacity: 0.7;
+            }
+            66% { 
+                transform: translateY(20px) rotateX(-10deg) rotateY(180deg); 
+                opacity: 0.5;
+            }
+        }
+
+        /* Sections */
+        .section {
+            padding: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section:nth-child(even) {
+            background: 
+                linear-gradient(135deg, 
+                    rgba(17, 34, 64, 0.8) 0%, 
+                    rgba(15, 52, 96, 0.6) 100%),
+                radial-gradient(ellipse at center, 
+                    rgba(212, 175, 55, 0.03) 0%, 
+                    transparent 70%);
+        }
+
+        .section:nth-child(odd) {
+            background: 
+                linear-gradient(135deg, 
+                    rgba(10, 25, 47, 0.9) 0%, 
+                    rgba(17, 34, 64, 0.7) 100%),
+                radial-gradient(ellipse at center, 
+                    rgba(212, 175, 55, 0.02) 0%, 
+                    transparent 70%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 600;
+            margin-bottom: 4rem;
+            color: #ffffff;
+            text-shadow: 
+                0 0 30px rgba(212, 175, 55, 0.4),
+                0 4px 8px rgba(0, 0, 0, 0.3);
+            transform: perspective(1000px) rotateX(10deg);
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 500px;
+            background: 
+                linear-gradient(135deg, 
+                    rgba(212, 175, 55, 0.8) 0%, 
+                    rgba(244, 208, 63, 0.6) 50%, 
+                    rgba(212, 175, 55, 0.8) 100%);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #0a192f;
+            transform: perspective(1200px) rotateY(-12deg);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.4),
+                inset 0 2px 0 rgba(255, 255, 255, 0.3),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: left 0.8s ease;
+        }
+
+        .about-image:hover::before {
+            left: 100%;
+        }
+
+        .about-image:hover {
+            transform: perspective(1200px) rotateY(0deg) scale(1.02);
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.5),
+                inset 0 3px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 3rem;
+            border-radius: 25px;
+            color: white;
+            transform: perspective(1000px) rotateX(8deg);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.1),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(212, 175, 55, 0.8), 
+                transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+
+        .menu-item:hover {
+            transform: perspective(1000px) rotateX(0deg) translateY(-12px);
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(212, 175, 55, 0.1),
+                inset 0 3px 0 rgba(255, 255, 255, 0.2);
+            border-color: rgba(212, 175, 55, 0.3);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .menu-item h3 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 500;
+        }
+
+        .menu-item p {
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .menu-item .price {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #d4af37;
+            float: right;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+        }
+
+        .contact-info {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 500;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1.5rem;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 
+                0 0 25px rgba(212, 175, 55, 0.3),
+                0 12px 35px rgba(0, 0, 0, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.15);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+        }
+
+        .submit-btn {
+            padding: 1.5rem;
+            background: 
+                linear-gradient(135deg, 
+                    rgba(212, 175, 55, 0.9) 0%, 
+                    rgba(244, 208, 63, 0.8) 50%, 
+                    rgba(212, 175, 55, 0.9) 100%);
+            color: #0a192f;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: perspective(600px) rotateX(5deg);
+            box-shadow: 
+                0 15px 35px rgba(212, 175, 55, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.3),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .submit-btn:hover {
+            transform: perspective(600px) rotateX(0deg) translateY(-5px);
+            box-shadow: 
+                0 20px 45px rgba(212, 175, 55, 0.4),
+                inset 0 3px 0 rgba(255, 255, 255, 0.4);
+            background: 
+                linear-gradient(135deg, 
+                    rgba(212, 175, 55, 1) 0%, 
+                    rgba(244, 208, 63, 0.9) 50%, 
+                    rgba(212, 175, 55, 1) 100%);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-container {
+                padding: 0 2rem;
+            }
+            
+            .container {
+                padding: 0 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 4.5rem;
+            }
+            
+            .section-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 90px;
+                flex-direction: column;
+                background: rgba(0, 0, 0, 0.9);
+                backdrop-filter: blur(30px);
+                -webkit-backdrop-filter: blur(30px);
+                width: 100%;
+                text-align: center;
+                transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                padding: 3rem 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 1rem 0;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 5rem 0;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image {
+                height: 300px;
+                transform: none;
+                font-size: 2rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .floating-glass {
+                display: none;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 1.5rem;
+            }
+            
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glass card hover effects */
+        .glass-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                from 0deg,
+                transparent,
+                rgba(212, 175, 55, 0.1),
+                transparent,
+                rgba(212, 175, 55, 0.05),
+                transparent
+            );
+            animation: rotate 10s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Luxury shine effect */
+        .luxury-shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .luxury-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transition: left 0.8s ease;
+        }
+
+        .luxury-shine:hover::after {
+            left: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo luxury-shine">KTC</a>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="#home" class="luxury-shine">Home</a></li>
+                <li class="nav-item"><a href="#about" class="luxury-shine">About</a></li>
+                <li class="nav-item"><a href="#menu" class="luxury-shine">Menu</a></li>
+                <li class="nav-item"><a href="#contact" class="luxury-shine">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-glass"></div>
+        <div class="floating-glass"></div>
+        <div class="floating-glass"></div>
+        <div class="hero-content">
+            <h1 class="classic-title">KTC Restaurant</h1>
+            <p class="subtitle elegant-text">Where Culinary Excellence Meets Timeless Elegance</p>
+            <a href="#menu" class="cta-button luxury-shine">Discover Our Menu</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title classic-title fade-in">Our Heritage</h2>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h3>A Legacy of Excellence</h3>
+                    <p class="elegant-text">For over three decades, KTC Restaurant has been the epitome of fine dining excellence, where every dish tells a story of passion, precision, and culinary artistry. Our commitment to using only the finest ingredients, combined with time-honored techniques and innovative presentation, creates an unforgettable dining experience.</p>
+                    <br>
+                    <p class="elegant-text">Our master chefs, trained in the world's most prestigious culinary institutions, craft each meal with meticulous attention to detail. Every plate is a canvas, every flavor a carefully orchestrated symphony that delights the senses and creates lasting memories.</p>
+                    <br>
+                    <p class="elegant-text">Step into our elegantly appointed dining rooms, where classic sophistication meets modern comfort, and let us transport you on a gastronomic journey unlike any other.</p>
+                </div>
+                <div class="about-image fade-in glass-card luxury-shine">
+                    <span style="font-size: 4rem;">🍽️</span>
+                    <div style="margin-left: 1rem; text-align: left;">
+                        <div style="font-size: 1.2rem; font-weight: bold;">Premium</div>
+                        <div style="font-size: 1rem;">Dining Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section" id="menu">
+        <div class="container">
+            <h2 class="section-title classic-title fade-in">Culinary Masterpieces</h2>
+            <div class="menu-grid">
+                <div class="menu-item fade-in glass-card luxury-shine">
+                    <h3>Wagyu Wellington Royale</h3>
+                    <p class="elegant-text">Premium Japanese Wagyu beef wrapped in delicate pastry with truffle pâté, accompanied by our signature burgundy reduction and seasonal vegetables.</p>
+                    <span class="price">$125</span>
+                </div>
+                <div class="menu-item fade-in glass-card luxury-shine">
+                    <h3>Lobster Thermidor Supreme</h3>
+                    <p class="elegant-text">Fresh Maine lobster in a rich cognac cream sauce, gratinated with aged Gruyère, served with saffron risotto and micro herbs.</p>
+                    <span class="price">$89</span>
+                </div>
+                <div class="menu-item fade-in glass-card luxury-shine">
+                    <h3>Duck Confit Élégance</h3>
+                    <p class="elegant-text">Slow-cooked duck leg with cherry gastrique, potato millefeuille, and baby vegetables, finished with gold leaf presentation.</p>
+                    <span class="price">$76</span>
+                </div>
+                <div class="menu-item fade-in glass-card luxury-shine">
+                    <h3>Tuna Tataki Moderne</h3>
+                    <p class="elegant-text">Seared yellowfin tuna with wasabi pearls, pickled daikon, and citrus-soy emulsion, artistically plated on obsidian stone.</p>
+                    <span class="price">$58</span>
+                </div>
+                <div class="menu-item fade-in glass-card luxury-shine">
+                    <h3>Chocolate Sphere Mystique</h3>
+                    <p class="elegant-text">Interactive dessert featuring a 70% Belgian chocolate sphere that melts to reveal passion fruit mousse, gold dust, and edible flowers.</p>
+                    <span class="price">$32</span>
+                </div>
+                <div class="menu-item fade-in glass-card luxury-shine">
+                    <h3>Sommelier's Selection</h3>
+                    <p class="elegant-text">Curated wine pairing experience featuring rare vintages from our private cellar, accompanied by artisanal cheese and charcuterie.</p>
+                    <span class="price">$150</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title classic-title fade-in">Reserve Your Experience</h2>
+            <div class="contact-content">
+                <div class="contact-info fade-in">
+                    <h3>Visit Our Establishment</h3>
+                    <p class="elegant-text">📍 1847 Prestigious Avenue<br>
+                    Mayfair District, London SW1X 7XL</p>
+                    
+                    <h3 style="margin-top: 2.5rem;">Operating Hours</h3>
+                    <p class="elegant-text">🕐 Tuesday - Thursday: 6:00 PM - 11:00 PM<br>
+                    Friday - Saturday: 6:00 PM - 12:00 AM<br>
+                    Sunday: 5:00 PM - 10:00 PM<br>
+                    <em style="opacity: 0.7;">Closed Mondays</em></p>
+                    
+                    <h3 style="margin-top: 2.5rem;">Reservations</h3>
+                    <p class="elegant-text">📞 +44 20 7123 4567<br>
+                    ✉️ reservations@ktcrestaurant.com</p>
+                    
+                    <h3 style="margin-top: 2.5rem;">Private Dining</h3>
+                    <p class="elegant-text">💎 events@ktcrestaurant.com<br>
+                    For exclusive events and celebrations</p>
+                    
+                    <h3 style="margin-top: 2.5rem;">Follow Our Journey</h3>
+                    <p class="elegant-text">🌟 @KTCRestaurantLondon<br>
+                    🍷 #KTCExperience</p>
+                </div>
+                <form class="contact-form fade-in glass-dark">
+                    <input type="text" placeholder="Full Name" required class="luxury-shine">
+                    <input type="email" placeholder="Email Address" required class="luxury-shine">
+                    <input type="tel" placeholder="Phone Number" class="luxury-shine">
+                    <input type="date" placeholder="Preferred Date" class="luxury-shine">
+                    <input type="time" placeholder="Preferred Time" class="luxury-shine">
+                    <input type="number" placeholder="Number of Guests" min="1" max="12" class="luxury-shine">
+                    <textarea rows="4" placeholder="Special Requests or Dietary Requirements" class="luxury-shine"></textarea>
+                    <button type="submit" class="submit-btn luxury-shine">Request Reservation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile menu toggle with smooth animation
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-item a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Enhanced navbar scroll effect with glass morphism
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced scroll animations with stagger effect
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100); // Stagger animation
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Enhanced form submission with luxury feedback
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Processing...';
+            submitBtn.style.background = 'linear-gradient(135deg, rgba(212, 175, 55, 0.6), rgba(244, 208, 63, 0.5))';
+            
+            setTimeout(() => {
+                submitBtn.textContent = 'Reservation Sent ✓';
+                submitBtn.style.background = 'linear-gradient(135deg, rgba(34, 197, 94, 0.8), rgba(16, 185, 129, 0.7))';
+                
+                setTimeout(() => {
+                    alert('Thank you for your reservation request. Our concierge will contact you within 24 hours to confirm your booking.');
+                    e.target.reset();
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.background = '';
+                }, 1500);
+            }, 2000);
+        });
+
+        // Luxury hover effects for menu items
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.background = 'rgba(212, 175, 55, 0.08)';
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                item.style.background = 'rgba(255, 255, 255, 0.08)';
+            });
+        });
+
+        // Enhanced parallax effect for floating glass elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.floating-glass');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.3 + (index * 0.1);
+                const yPos = -(scrolled * speed);
+                const rotation = scrolled * 0.05;
+                element.style.transform = `translate3d(0, ${yPos}px, 0) rotateZ(${rotation}deg)`;
+            });
+        });
+
+        // Add luxury cursor trail effect
+        const coords = { x: 0, y: 0 };
+        const circles = document.querySelectorAll(".circle");
+
+        document.addEventListener("mousemove", function(e) {
+            coords.x = e.clientX;
+            coords.y = e.clientY;
+        });
+
+        // Smooth glass morphism transitions
+        document.querySelectorAll('.glass, .glass-dark').forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                element.style.transform = 'translateY(-2px) scale(1.01)';
+                element.style.boxShadow = '0 20px 60px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.2)';
+            });
+            
+            element.addEventListener('mouseleave', () => {
+                element.style.transform = '';
+                element.style.boxShadow = '';
+            });
+        });
+
+        // Add subtle animation to section titles on scroll
+        const titleObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transform = 'perspective(1000px) rotateX(0deg)';
+                    entry.target.style.textShadow = '0 0 40px rgba(212, 175, 55, 0.6), 0 4px 12px rgba(0, 0, 0, 0.4)';
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.section-title').forEach(title => {
+            titleObserver.observe(title);
+        });
+
+        // Add premium loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 1s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
